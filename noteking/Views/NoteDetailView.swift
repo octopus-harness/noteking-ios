@@ -109,21 +109,6 @@ struct NoteDetailView: View {
                     }
 
                     Menu {
-                        Picker("View Mode", selection: Binding(
-                            get: { store.viewMode },
-                            set: { store.viewMode = $0 }
-                        )) {
-                            ForEach(MarkdownViewMode.allCases) { mode in
-                                Label(
-                                    mode.rawValue,
-                                    systemImage: mode == .preview ? "doc.richtext" : "chevron.left.forwardslash.chevron.right"
-                                )
-                                .tag(mode)
-                            }
-                        }
-
-                        Divider()
-
                         Button {
                             store.presentedSheet = .editNote(summary)
                         } label: {
