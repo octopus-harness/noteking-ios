@@ -281,13 +281,6 @@ struct NoteDetailView: View {
                 }
                 .buttonStyle(.plain)
 
-                Label(store.viewMode.rawValue, systemImage: store.viewMode == .preview ? "doc.richtext" : "chevron.left.forwardslash.chevron.right")
-                    .font(.caption.weight(.medium))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .background(Color.secondary.opacity(0.14), in: .capsule)
-                    .foregroundStyle(.secondary)
-
                 Label(Formatting.dateTimeCompact(summary.updatedAt), systemImage: "clock")
                     .font(.caption)
                     .foregroundStyle(.secondary)
