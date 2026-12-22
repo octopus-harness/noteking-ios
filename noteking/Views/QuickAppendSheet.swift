@@ -8,7 +8,6 @@ struct QuickAppendSheet: View {
 
     @State private var contentText: String = ""
     @State private var sectionHeader: String = ""
-    @State private var asTask: Bool = false
     @State private var isSaving = false
     @FocusState private var contentFocused: Bool
 
@@ -23,18 +22,14 @@ struct QuickAppendSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(asTask ? "Checklist Item" : "Markdown Content") {
+                Section("Markdown Content") {
                     TextField(
-                        asTask ? "Task description (e.g. Write migration)" : "Paragraph, log entry, or Markdown…",
+                        "Paragraph, log entry, or Markdown…",
                         text: $contentText,
                         axis: .vertical
                     )
                     .lineLimit(2...6)
                     .focused($contentFocused)
-
-                    Toggle(isOn: $asTask) {
-                        Label("Add as Checklist Item (- [ ])", systemImage: "checklist")
-                    }
                 }
 
                 Section {
@@ -59,11 +54,7 @@ struct QuickAppendSheet: View {
                 } header: {
                     Text("Section")
                 } footer: {
-                    Text(
-                        asTask
-                            ? "Appends `- [ ] <item>` under the matching heading, or creates a new `## <Section>` heading at the bottom."
-                            : "Appends your Markdown content under the matching heading, or creates a new `## <Section>` heading at the bottom."
-                    )
+                    Text("Appends your Markdown content under the matching heading, or creates a new `## <Section>` heading at the bottom.")
                 }
             }
             .navigationTitle("Quick Append")
@@ -99,7 +90,7 @@ struct QuickAppendSheet: View {
         let success = await store.appendToNote(
             content: contentText,
             sectionHeader: section.isEmpty ? nil : section,
-            asTask: asTask,
+            asTask: false,
             to: detail
         )
         if success {
