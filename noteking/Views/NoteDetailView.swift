@@ -61,17 +61,6 @@ struct NoteDetailView: View {
             if let summary {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button {
-                        store.toggleViewMode()
-                    } label: {
-                        Label(
-                            store.viewMode == .preview ? "Raw" : "Preview",
-                            systemImage: store.viewMode == .preview ? "chevron.left.forwardslash.chevron.right" : "doc.richtext"
-                        )
-                    }
-                    .accessibilityLabel(store.viewMode == .preview ? "Switch to Raw Markdown" : "Switch to Preview")
-                    .keyboardShortcut("m", modifiers: [.command, .shift])
-
-                    Button {
                         if let detail {
                             store.presentedSheet = .quickAppend(detail)
                         }
@@ -189,21 +178,16 @@ struct NoteDetailView: View {
             }
             .padding(.top, 24)
         } else {
-            switch store.viewMode {
-            case .preview:
-                MarkdownContentView(
-                    blocks: store.markdownBlocks,
-                    onToggleChecklist: { index in
-                        Task { await store.toggleChecklistItem(at: index) }
-                    },
-                    onCopyTask: { text in
-                        UIPasteboard.general.string = text
-                        store.showToast("Copied task", isError: false)
-                    }
-                )
-            case .raw:
-                RawMarkdownView(text: bodyText)
-            }
+            MarkdownContentView(
+                blocks: store.markdownBlocks,
+                onToggleChecklist: { index in
+                    Task { await store.toggleChecklistItem(at: index) }
+                },
+                onCopyTask: { text in
+                    UIPasteboard.general.string = text
+                    store.showToast("Copied task", isError: false)
+                }
+            )
         }
     }
 
@@ -287,32 +271,6 @@ struct NoteDetailView: View {
                     .padding(.horizontal, 4)
             }
         }
-    }
-}
-
-struct RawMarkdownView: View {
-    let text: String
-
-    var body: some View {
-        let lines = ChecklistParser.splitLines(text)
-        ScrollView(.horizontal, showsIndicators: true) {
-            LazyVStack(alignment: .leading, spacing: 2) {
-                ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
-                    HStack(alignment: .firstTextBaseline, spacing: 0) {
-                        Text(String(format: "%4d │ ", index + 1))
-                            .font(.system(.callout, design: .monospaced))
-                            .foregroundStyle(.secondary)
-                        Text(line.isEmpty ? " " : line)
-                            .font(.system(.callout, design: .monospaced))
-                            .foregroundStyle(.primary)
-                            .textSelection(.enabled)
-                    }
-                }
-            }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 10))
     }
 }
 

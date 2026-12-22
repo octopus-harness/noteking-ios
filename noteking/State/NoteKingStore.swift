@@ -93,11 +93,10 @@ final class NoteKingStore {
     var checklistItems: [ChecklistItem] = []
     var markdownBlocks: [MarkdownBlock] = []
 
-    // Selection, View Mode & Search
+    // Selection & Search
     var selectedScope: ScopeItem? = .all
     var selectedNoteID: Int64?
     var searchQuery: String = ""
-    var viewMode: MarkdownViewMode = .preview
 
     // UI State
     var isBootstrapping = true
@@ -329,10 +328,6 @@ final class NoteKingStore {
                 showToast("Failed to load note: \(error.localizedDescription)", isError: true)
             }
         }
-    }
-
-    func toggleViewMode() {
-        viewMode = (viewMode == .preview) ? .raw : .preview
     }
 
     // MARK: - Checklist & Quick Append

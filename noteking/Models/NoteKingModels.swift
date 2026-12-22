@@ -1,12 +1,5 @@
 import Foundation
 
-nonisolated enum MarkdownViewMode: String, CaseIterable, Identifiable, Sendable {
-    case preview = "Preview"
-    case raw = "Raw"
-
-    var id: String { rawValue }
-}
-
 nonisolated struct Stats: Codable, Equatable, Sendable {
     var totalNotes: Int
     var standaloneNotes: Int
