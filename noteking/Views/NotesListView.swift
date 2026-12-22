@@ -45,10 +45,16 @@ struct NotesListView: View {
                         }
                         .buttonStyle(.glass)
                     } else {
-                        Button("New Note") {
+                        Button {
                             store.presentedSheet = .newNote(defaultProjectID: store.selectedScope?.projectID)
+                        } label: {
+                            Text("New Note")
+                                .font(.headline)
+                                .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.glassProminent)
+                        .controlSize(.large)
+                        .frame(width: 240)
                     }
                 }
             } else {
